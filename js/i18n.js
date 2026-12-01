@@ -317,14 +317,14 @@ export function applyLanguage(lang) {
     } catch {
       // ignore
     }
-    const targetSrc = `/hotel-demo/?lang=${lang}`;
+    const targetSrc = `/hotel-demo/index.html?lang=${lang}`;
     if (!iframe.getAttribute('src')?.includes(`lang=${lang}`)) {
       iframe.setAttribute('src', targetSrc);
     }
   }
   const fullLink = document.getElementById('hotel-demo-fullscreen-link');
   if (fullLink) {
-    fullLink.setAttribute('href', `/hotel-demo/?lang=${lang}`);
+    fullLink.setAttribute('href', `/hotel-demo/index.html?lang=${lang}`);
   }
 }
 
