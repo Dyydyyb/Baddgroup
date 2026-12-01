@@ -3,11 +3,12 @@
 // ==========================================================================
 
 import { projectsData } from './projects-data.js';
+import { getLang, initI18n, translateProjectItem } from './i18n.js';
 
 // Configuración de Contacto Rápido
 const CONTACT_CONFIG = {
   name: "Baddgroup",
-  whatsappNumber: "5491123974066", // (+54 9 11 2397-4066)
+  whatsappNumber: "5491161132543", // (+54 9 11 6113-2543)
   email: "banegasdylan452@gmail.com",
   linkedin: "https://www.linkedin.com/in/dylan-banegas-aguilar/",
   github: "https://github.com/Dyydyyb/Baddgroup"
@@ -24,6 +25,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
   initSmoothScroll();
   initScrollAnimations();
+  initI18n(() => {
+    const activeFilter = document.querySelector('.filter-btn.active')?.getAttribute('data-filter') || 'all';
+    renderProjects(activeFilter);
+  });
 });
 
 // --------------------------------------------------------------------------
@@ -110,7 +115,9 @@ function renderProjects(category = 'all') {
 
   container.innerHTML = '';
 
-  filtered.forEach(project => {
+  filtered.forEach(rawProject => {
+    const lang = getLang();
+    const project = translateProjectItem(rawProject, lang);
     const card = document.createElement('article');
     card.className = 'project-card';
     card.setAttribute('data-project-id', project.id);
@@ -119,9 +126,21 @@ function renderProjects(category = 'all') {
       .map(tag => `<span class="project-tag">${tag}</span>`)
       .join('');
 
+    const badgeText =
+      lang === 'en'
+        ? project.category === 'software'
+          ? 'Software / CRM'
+          : 'Website'
+        : project.category === 'software'
+          ? 'Software / CRM'
+          : 'Sitio Web';
+    const keyResultLabel = lang === 'en' ? 'Key result:' : 'Resultado clave:';
+    const detailsLabel = lang === 'en' ? 'View case details' : 'Ver detalles del caso';
+    const inquireLabel = lang === 'en' ? 'Inquire about similar' : 'Consultar por algo similar';
+
     card.innerHTML = `
       <div class="project-media">
-        <span class="project-category-badge">${project.category === 'software' ? 'Software / CRM' : 'Sitio Web'}</span>
+        <span class="project-category-badge">${badgeText}</span>
         <img src="${project.image}" alt="${project.title}" loading="lazy" onerror="this.src='img/sitiocel-dashboard.png'">
       </div>
       <div class="project-body">
@@ -129,14 +148,14 @@ function renderProjects(category = 'all') {
         <h3 class="project-title">${project.title}</h3>
         <p class="project-description">${project.description}</p>
         <div class="project-impact">
-          <strong>Resultado clave:</strong> ${project.impact}
+          <strong>${keyResultLabel}</strong> ${project.impact}
         </div>
         <div class="project-tags">
           ${tagsHtml}
         </div>
         <div class="project-footer">
           <button type="button" class="btn btn-secondary btn-view-project" data-id="${project.id}">
-            Ver detalles del caso
+            ${detailsLabel}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </button>
           <a href="https://wa.me/${CONTACT_CONFIG.whatsappNumber}?text=Hola%20Baddgroup,%20vi%20el%20proyecto%20de%20${encodeURIComponent(project.title)}%20y%20me%20gustar%C3%ADa%20consultarles%20por%20algo%20similar" 
@@ -144,7 +163,7 @@ function renderProjects(category = 'all') {
              rel="noopener noreferrer" 
              class="btn btn-whatsapp" 
              style="padding: 8px 14px; font-size: 0.8125rem;">
-            Consultar por algo similar
+            ${inquireLabel}
           </a>
         </div>
       </div>
@@ -557,7 +576,7 @@ function initContactForm() {
         feedback.style.backgroundColor = 'rgba(239, 68, 68, 0.12)';
         feedback.style.color = '#FCA5A5';
         feedback.style.border = '1px solid rgba(239, 68, 68, 0.3)';
-        feedback.innerHTML = `No se pudo enviar automáticamente por la red en este momento. Podés escribirnos directamente a <a href="mailto:banegasdylan452@gmail.com" style="color: #38BDF8; text-decoration: underline;">banegasdylan452@gmail.com</a> o por <a href="https://wa.me/5491123974066?text=Hola%20Baddgroup,%20intent%C3%A9%20enviar%20el%20formulario%20de%20contacto" target="_blank" style="color: #10B981; text-decoration: underline;">WhatsApp al 11 2397-4066</a>.`;
+        feedback.innerHTML = `No se pudo enviar automáticamente por la red en este momento. Podés escribirnos directamente a <a href="mailto:banegasdylan452@gmail.com" style="color: #38BDF8; text-decoration: underline;">banegasdylan452@gmail.com</a> o por <a href="https://wa.me/5491161132543?text=Hola%20Baddgroup,%20intent%C3%A9%20enviar%20el%20formulario%20de%20contacto" target="_blank" style="color: #10B981; text-decoration: underline;">WhatsApp al 11 6113-2543</a>.`;
       }
       submitBtn.disabled = false;
       submitBtn.innerHTML = originalBtnHtml;

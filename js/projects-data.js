@@ -4,6 +4,19 @@
 
 export const projectsData = [
   {
+    id: "baddgroup-hotel-pms",
+    title: "Baddgroup Hospitality — PMS & Web de Reservas",
+    subtitle: "Sistema de Gestión Hotelera conectado a Sitio Web con Packs de Noches",
+    category: "software",
+    client: "Hoteles Boutique & Alojamientos · Europa & LATAM",
+    image: "img/sitiocel-dashboard.png",
+    detailImage: "img/kane-crm.png",
+    description: "Ecosistema todo-en-uno para hoteles independientes: sitio web de reservas directas con 0% comisión, creador de packs de noches sincronizado en vivo, upselling de extras (desayuno, spa, late check-out), tablero de Housekeeping y Dashboard con KPIs de Ocupación, ADR y RevPAR.",
+    impact: "Ahorro de hasta 18% en comisiones de OTAs (Booking/Airbnb) y gestión unificada de recepción y web.",
+    tags: ["React", "PMS Hotelero", "Motor de Reservas", "Packs de Noches", "ES / EN"],
+    featured: true,
+  },
+  {
     id: "kane-inmobiliaria",
     title: "KANE Inmobiliaria & Estudio Jurídico",
     subtitle: "Portal Web Inmobiliario & Sistema CRM con Menú Lateral",
